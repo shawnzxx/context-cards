@@ -1,0 +1,8 @@
+id: logging_guidelines
+
+tags: ["logging", "observability"]
+priority: important
+load_when: "新增或修改业务流程的日志埋点时"
+content: |
+  1. 统一使用 `go.uber.org/zap` 库，禁止使用标准库 `log`。
+  2. 日志必须是结构化的，所有业务日志必须携带 `trace_id` 字段。

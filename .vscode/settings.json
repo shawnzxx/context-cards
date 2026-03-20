@@ -1,0 +1,5 @@
+{
+  "yaml.schemas": {
+    "schemas/context-card.schema.json": ".agentic/context-cards/*.yaml"
+  }
+}

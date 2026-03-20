@@ -1,0 +1,8 @@
+id: auth_core_invariants
+
+tags: ["security", "auth"]
+priority: invariant # 优先级：invariant(不可违背), important(重要), helpful(有帮助)
+load_when: "修改与鉴权、密码、Token 相关的任何逻辑时"
+content: |
+  1. 密码加密必须且只能使用 `internal/crypto.LegacyHash()` 函数，绝对禁止擅自引入 bcrypt 等新库，否则将导致存量用户无法登录。
+  2. 在任何错误处理、日志记录中，绝对禁止打印含有 `password`、`token` 字段的明文变量。

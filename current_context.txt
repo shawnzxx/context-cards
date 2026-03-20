@@ -1,0 +1,13 @@
+### [System Environment Context Loaded]
+在执行本次任务时，你必须严格遵守以下系统上下文约束：
+
+🔴 [绝对红线 - auth_core_invariants]
+1. 密码加密必须且只能使用 `internal/crypto.LegacyHash()` 函数，绝对禁止擅自引入 bcrypt 等新库，否则将导致存量用户无法登录。
+2. 在任何错误处理、日志记录中，绝对禁止打印含有 `password`、`token` 字段的明文变量。
+
+🟡 [重要规范 - logging_guidelines]
+1. 统一使用 `go.uber.org/zap` 库，禁止使用标准库 `log`。
+2. 日志必须是结构化的，所有业务日志必须携带 `trace_id` 字段。
+
+------------------------------------------
+
