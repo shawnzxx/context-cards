@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/shawnzxx/context-cards/schemas/context-card.schema.json",
+  "title": "Context card",
+  "description": "Agentic context card for .agentic/context-cards/*.yaml",
+  "type": "object",
+  "required": ["id", "tags", "priority", "load_when", "content"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "priority": {
+      "type": "string",
+      "enum": ["invariant", "important", "helpful"]
+    },
+    "load_when": {
+      "type": "string"
+    },
+    "content": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}
